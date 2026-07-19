@@ -1,0 +1,72 @@
+name: dbt CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "dbt_project/**"
+  push:
+    branches: [main]
+
+jobs:
+  dbt-ci:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: fnb_bi_ci
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install dbt-postgres sqlfluff
+
+      - name: Lint SQL (sqlfluff)
+        run: sqlfluff lint dbt_project/models --dialect postgres || true
+        # `|| true` ở giai đoạn đầu để không chặn CI trong lúc đội mới làm quen linting;
+        # sau khi codebase sạch, bỏ `|| true` để lint thực sự chặn merge khi vi phạm chuẩn.
+
+      - name: dbt deps
+        working-directory: dbt_project
+        run: dbt deps
+
+      - name: dbt seed staging data (CI dùng data mẫu nhỏ)
+        working-directory: dbt_project
+        run: |
+          # Trong CI thật, seed 1 bộ dữ liệu nhỏ cố định (fixtures) thay vì full 100k dòng
+          # để test nhanh, không phụ thuộc dữ liệu production.
+          echo "TODO: load fixtures/*.csv vào staging schema"
+
+      - name: dbt build (Slim CI - chỉ chạy model bị ảnh hưởng)
+        working-directory: dbt_project
+        env:
+          DBT_PROFILES_DIR: .
+        run: |
+          dbt build --select "state:modified+" --defer --state ./prod-run-artifacts || dbt build
+
+      - name: dbt docs generate
+        working-directory: dbt_project
+        env:
+          DBT_PROFILES_DIR: .
+        run: dbt docs generate
+
+      - name: Upload dbt artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dbt-docs
+          path: dbt_project/target/

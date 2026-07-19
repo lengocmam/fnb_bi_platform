@@ -199,20 +199,3 @@ cd dbt_project && dbt build
   chạy `dbt build`.
 - Metabase: http://localhost:3000 — Add database → PostgreSQL → host `postgres`, db `fnb_bi`,
   rồi tạo dashboard bằng các câu SQL trong `dashboards/`.
-
-## 8. Cách trình bày khi phỏng vấn
-
-**Bối cảnh:** Chuỗi F&B có dữ liệu từ POS, ERP, CRM và Google Sheets nhưng phân tán, tên sản
-phẩm không đồng nhất, dashboard chậm — ban lãnh đạo không biết doanh thu hôm nay, chi nhánh
-nào lỗ, món nào bán chạy, khách VIP là ai.
-
-**Giải pháp:** Pipeline ELT với n8n đưa dữ liệu thô vào PostgreSQL staging, dbt làm sạch và
-xây Data Warehouse theo Star Schema (1 fact + 5 dimension), sau đó tạo 5 Data Mart phục vụ
-trực tiếp Metabase dashboard.
-
-**Kết quả:** Dashboard theo dõi doanh thu/lợi nhuận/hiệu suất cửa hàng/hành vi khách hàng/tồn
-kho gần real-time; RFM segmentation tự động phân loại khách VIP; market basket analysis đề
-xuất combo bán chéo; 13 automated data test đảm bảo chất lượng dữ liệu.
-
-**Bài học:** Modern Data Stack, thiết kế Star Schema, viết dbt model + test, tối ưu SQL, xây
-dashboard phục vụ ra quyết định kinh doanh.

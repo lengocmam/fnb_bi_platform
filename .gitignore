@@ -1,0 +1,16 @@
+# dbt
+target/
+dbt_packages/
+logs/
+package-lock.yml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS
+.DS_Store
+
+# Secrets (không commit password thật)
+.env

@@ -1,0 +1,121 @@
+employee_id,employee_name,store_id,position,hire_date
+E0001,Cô Thành Lê,ST019,Barista,2024-09-24
+E0002,Chị Thảo Nguyễn,ST008,Waiter,2024-12-14
+E0003,Thành Lê,ST011,Barista,2026-05-12
+E0004,Cô Lan Mai,ST018,Barista,2025-05-21
+E0005,Cô An Phạm,ST013,Chef,2023-10-15
+E0006,Vũ Nguyễn,ST012,Chef,2025-03-19
+E0007,Nhật Trí Bùi,ST008,Chef,2024-03-18
+E0008,Châu Mai Bảo Lê,ST018,Barista,2024-09-12
+E0009,Hạnh Phú Mai,ST020,Waiter,2026-02-21
+E0010,Hà Bảo Bùi,ST008,Barista,2024-05-21
+E0011,Nhiên Đức Đặng,ST015,Cashier,2026-02-04
+E0012,Quý cô Phương Trần,ST009,Barista,2025-09-27
+E0013,Quý cô Thảo Đặng,ST008,Chef,2026-03-21
+E0014,Minh Hoàng Vũ,ST006,Barista,2024-07-21
+E0015,Quang Đặng,ST020,Chef,2026-06-12
+E0016,Chị Hải Bùi,ST013,Cashier,2024-02-02
+E0017,Chị Hương Lê,ST009,Barista,2022-11-24
+E0018,Ông Bảo Bùi,ST017,Cashier,2024-01-24
+E0019,Chị Mai Lê,ST016,Store Manager,2023-09-24
+E0020,Tú Phạm,ST019,Store Manager,2025-12-06
+E0021,Châu Bảo Trần,ST008,Waiter,2024-01-16
+E0022,Quang Đức Trần,ST009,Barista,2025-10-02
+E0023,Hải Thế Dương,ST018,Barista,2024-09-15
+E0024,Quý ông Anh Đặng,ST012,Cashier,2024-02-15
+E0025,Chị Lan Trần,ST017,Chef,2026-01-27
+E0026,Kim Hữu Lê,ST012,Cashier,2023-08-22
+E0027,Vi Dương,ST013,Barista,2025-07-05
+E0028,Hải Hoàng Mai,ST007,Chef,2025-08-17
+E0029,Bảo Mai,ST018,Waiter,2025-03-30
+E0030,Trung Hữu Mai,ST018,Barista,2024-03-30
+E0031,Hà Tấn Lê,ST009,Barista,2026-01-24
+E0032,Quý cô Lan Dương,ST005,Waiter,2023-02-11
+E0033,Dương Dương,ST018,Chef,2025-11-24
+E0034,Nhật Hữu Nguyễn,ST002,Barista,2024-06-09
+E0035,Quý ông Quang Mai,ST016,Cashier,2025-06-22
+E0036,Bà Chi Bùi,ST012,Barista,2026-03-16
+E0037,Ông Trung Phạm,ST006,Waiter,2023-09-22
+E0038,Thành Nguyễn,ST011,Chef,2026-07-05
+E0039,Nhật Trần,ST009,Waiter,2024-10-08
+E0040,Nam Tấn Trần,ST012,Store Manager,2025-03-12
+E0041,Anh Trọng Phạm,ST013,Waiter,2024-10-15
+E0042,Khoa Hữu Phạm,ST017,Chef,2024-04-15
+E0043,Hà Bùi,ST006,Chef,2026-06-15
+E0044,Thành Phú Bùi,ST015,Store Manager,2025-03-28
+E0045,Quý cô Hà Vũ,ST012,Waiter,2025-04-09
+E0046,Quý cô Hạnh Lê,ST007,Chef,2025-11-26
+E0047,Cô Xuân Nguyễn,ST016,Chef,2026-06-05
+E0048,Lâm Dương,ST018,Store Manager,2024-06-14
+E0049,Vân Dương,ST013,Waiter,2022-11-25
+E0050,Trung Lê,ST012,Barista,2025-04-20
+E0051,Anh Mai Phạm,ST009,Chef,2024-01-03
+E0052,Xuân Vũ,ST004,Barista,2023-07-20
+E0053,Ông Hoàng Đặng,ST012,Store Manager,2022-09-17
+E0054,Ông Quang Bùi,ST004,Waiter,2025-08-31
+E0055,Thành Thế Phạm,ST014,Cashier,2025-10-04
+E0056,Quý ông Thành Hoàng,ST016,Waiter,2023-03-03
+E0057,Hà Thế Đặng,ST009,Chef,2023-05-16
+E0058,Cô Lâm Bùi,ST010,Chef,2022-10-12
+E0059,Vi Nguyễn,ST011,Barista,2022-08-18
+E0060,Dũng Thế Trần,ST003,Store Manager,2022-09-26
+E0061,Nhật Lê,ST020,Chef,2023-04-24
+E0062,Lâm Đặng,ST020,Cashier,2022-12-11
+E0063,Trung Văn Đặng,ST017,Waiter,2022-08-27
+E0064,Nhật Nguyễn,ST006,Chef,2023-02-03
+E0065,Phúc Mai,ST018,Cashier,2022-07-21
+E0066,Vi Mai,ST015,Chef,2026-01-17
+E0067,Duyên Bùi,ST018,Barista,2023-08-17
+E0068,Quý cô Phương Phạm,ST011,Cashier,2026-01-04
+E0069,Thành Nguyễn,ST003,Waiter,2022-09-25
+E0070,Chị Thảo Bùi,ST017,Cashier,2025-07-06
+E0071,Quang Xuân Trần,ST011,Barista,2023-05-22
+E0072,Hoàng Tấn Phạm,ST018,Store Manager,2024-07-03
+E0073,Phương Trí Lê,ST004,Barista,2026-06-16
+E0074,Thành Dương,ST013,Barista,2026-01-03
+E0075,Linh Nguyễn,ST013,Waiter,2025-02-07
+E0076,Hồng Bùi,ST018,Waiter,2025-06-08
+E0077,Anh Tấn Dương,ST014,Chef,2023-06-17
+E0078,Lâm Trần,ST020,Store Manager,2022-09-15
+E0079,Thảo Phạm,ST018,Store Manager,2023-08-27
+E0080,Bảo Lê,ST001,Barista,2026-03-12
+E0081,Ông Quang Trần,ST009,Store Manager,2024-12-11
+E0082,Mai Đặng,ST016,Barista,2025-08-14
+E0083,Thành Dương,ST014,Barista,2023-06-15
+E0084,Bác Bảo Lê,ST014,Barista,2024-06-13
+E0085,Khoa Đặng,ST006,Store Manager,2023-12-19
+E0086,Bác Quang Lê,ST019,Barista,2024-10-10
+E0087,Nhật Bảo Trần,ST009,Waiter,2024-12-06
+E0088,Anh Trọng Dương,ST012,Cashier,2023-05-19
+E0089,Nhật Tấn Vũ,ST011,Waiter,2025-08-16
+E0090,Quý ông Nam Dương,ST006,Chef,2024-10-05
+E0091,Hải Hải Đặng,ST010,Chef,2024-08-04
+E0092,Dương Mai,ST010,Cashier,2024-12-05
+E0093,Quý ông Châu Lê,ST018,Chef,2024-01-22
+E0094,Tùng Phú Lê,ST009,Store Manager,2024-09-19
+E0095,Nhật Thế Lê,ST001,Barista,2023-02-06
+E0096,Phương Dương,ST014,Waiter,2026-04-11
+E0097,An Hữu Phạm,ST010,Store Manager,2025-09-18
+E0098,Nhật Mai,ST009,Chef,2022-12-29
+E0099,Hải Dương,ST003,Store Manager,2022-07-21
+E0100,Nhiên Mai,ST010,Chef,2026-07-06
+E0101,Lâm Đức Bùi,ST016,Store Manager,2025-08-30
+E0102,Chị Yến Hoàng,ST011,Store Manager,2023-09-07
+E0103,Cô Ánh Hoàng,ST006,Chef,2025-02-11
+E0104,Nhật Hải Trần,ST001,Barista,2022-08-29
+E0105,Tùng Trần,ST016,Cashier,2024-04-16
+E0106,Quý cô Nhật Lê,ST001,Cashier,2022-11-10
+E0107,Ánh Lê,ST014,Cashier,2022-12-15
+E0108,Hải Trần,ST006,Barista,2025-12-03
+E0109,Chị Khoa Đặng,ST008,Chef,2026-06-23
+E0110,Lâm Tấn Lê,ST009,Cashier,2024-03-14
+E0111,Khoa Thị Nguyễn,ST004,Barista,2025-08-07
+E0112,Quý ông Thành Lê,ST010,Chef,2023-12-12
+E0113,Thành Mai Hoàng,ST008,Chef,2023-10-31
+E0114,Trung Hải Dương,ST001,Barista,2024-08-10
+E0115,Nam Đức Vũ,ST003,Store Manager,2024-11-27
+E0116,Vũ Đức Trần,ST010,Chef,2026-02-07
+E0117,Ông Nam Nguyễn,ST004,Store Manager,2022-08-15
+E0118,An Dương,ST012,Barista,2022-11-04
+E0119,Khoa Trần,ST016,Store Manager,2023-05-15
+E0120,Châu Trí Vũ,ST010,Cashier,2022-11-28

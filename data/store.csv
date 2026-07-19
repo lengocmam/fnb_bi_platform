@@ -1,0 +1,21 @@
+store_id,store_name,province,open_date
+ST001,Chi nhánh Thị xã 1,TP.HCM,2024-03-14
+ST002,Chi nhánh Thị xã 2,Hà Nội,2025-06-24
+ST003,Chi nhánh Huyện 3,Hải Phòng,2023-05-15
+ST004,Chi nhánh Thị xã 4,Cần Thơ,2024-12-19
+ST005,Chi nhánh Thị xã 5,Cần Thơ,2025-04-09
+ST006,Chi nhánh Huyện 6,Đà Nẵng,2023-10-01
+ST007,Chi nhánh Quận 7,TP.HCM,2023-05-02
+ST008,Chi nhánh Thị xã 8,Huế,2024-05-27
+ST009,Chi nhánh Thành phố 9,TP.HCM,2021-09-02
+ST010,Chi nhánh Thị xã 10,Vũng Tàu,2025-02-12
+ST011,Chi nhánh Thị xã 11,Bình Dương,2025-02-23
+ST012,Chi nhánh Quận 12,Hà Nội,2025-03-05
+ST013,Chi nhánh Thành phố 13,Hà Nội,2022-09-01
+ST014,Chi nhánh Huyện 14,TP.HCM,2024-05-21
+ST015,Chi nhánh Huyện 15,Cần Thơ,2023-09-01
+ST016,Chi nhánh Thị xã 16,Cần Thơ,2022-09-16
+ST017,Chi nhánh Thành phố 17,Huế,2021-12-21
+ST018,Chi nhánh Thị xã 18,Vũng Tàu,2024-11-14
+ST019,Chi nhánh Thị xã 19,Hà Nội,2024-06-24
+ST020,Chi nhánh Thị xã 20,Huế,2021-10-26

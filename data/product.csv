@@ -1,0 +1,144 @@
+product_id,product_name,category,brand,cost,price
+P0001,Fresh Orange Juice - Spicy,Drinks,House Brand,29800.0,52400.0
+P0002,Black Coffee,Coffee,House Brand,47500.0,72600.0
+P0003,Nachos (Size M),Snack,House Brand,22400.0,35200.0
+P0004,Ice Cream,Dessert,House Brand,12800.0,18900.0
+P0005,Cookie - Spicy,Dessert,House Brand,21800.0,31300.0
+P0006,Grilled Chicken - Spicy,Main Course,House Brand,14500.0,31000.0
+P0007,Cheese Pizza - Spicy,Pizza,House Brand,23200.0,44100.0
+P0008,Brownie - Spicy,Dessert,House Brand,18000.0,26200.0
+P0009,Espresso (Size M),Coffee,House Brand,59200.0,123400.0
+P0010,Seafood Pizza - Extra Cheese,Pizza,House Brand,22500.0,42900.0
+P0011,Brownie (Size L),Dessert,House Brand,27200.0,42600.0
+P0012,Latte (Size L),Coffee,House Brand,32000.0,51700.0
+P0013,Espresso,Coffee,House Brand,49900.0,85900.0
+P0014,Pepperoni Pizza (Size L),Pizza,House Brand,55500.0,102900.0
+P0015,Tiramisu (Size L),Dessert,House Brand,42100.0,72300.0
+P0016,Grilled Chicken (Size L),Main Course,House Brand,21800.0,34800.0
+P0017,Cappuccino - Spicy,Coffee,House Brand,30300.0,56600.0
+P0018,Steak,Main Course,House Brand,47300.0,98800.0
+P0019,Pepsi (Size L),Drinks,House Brand,49200.0,85500.0
+P0020,Pepperoni Pizza - Extra Cheese,Pizza,House Brand,27800.0,61100.0
+P0021,Hawaiian Pizza - Spicy,Pizza,House Brand,47000.0,94700.0
+P0022,Beef Burger (Size M),Burger,House Brand,58500.0,117600.0
+P0023,Noodle Soup,Main Course,House Brand,53300.0,87300.0
+P0024,Noodle Soup - Spicy,Main Course,House Brand,18300.0,31100.0
+P0025,Sprite - Spicy,Drinks,House Brand,57600.0,123100.0
+P0026,Beef Burger - Spicy,Burger,House Brand,24900.0,35200.0
+P0027,Brownie (Size M),Dessert,House Brand,20500.0,32700.0
+P0028,Cheese Pizza,Pizza,House Brand,46100.0,94600.0
+P0029,Coke (Size L),Drinks,House Brand,42300.0,91300.0
+P0030,Sprite (Size M),Drinks,House Brand,35400.0,66700.0
+P0031,Coffee - Spicy,Drinks,House Brand,47300.0,92300.0
+P0032,Cheesecake - Extra Cheese,Dessert,House Brand,59700.0,114600.0
+P0033,Fried Rice - Spicy,Main Course,House Brand,31500.0,50300.0
+P0034,Pepperoni Pizza (Size M),Pizza,House Brand,9100.0,16800.0
+P0035,Pepperoni Pizza - Spicy,Pizza,House Brand,20400.0,39500.0
+P0036,Pasta (Size L),Main Course,House Brand,48800.0,99800.0
+P0037,Fresh Orange Juice,Drinks,House Brand,13000.0,22700.0
+P0038,Nachos - Extra Cheese,Snack,House Brand,32300.0,64100.0
+P0039,Seafood Pizza,Pizza,House Brand,28900.0,48300.0
+P0040,Seafood Pizza (Size L),Pizza,House Brand,18000.0,32900.0
+P0041,Coke - Extra Cheese,Drinks,House Brand,17500.0,31000.0
+P0042,Beef Burger,Burger,House Brand,56200.0,116800.0
+P0043,Sprite - Extra Cheese,Drinks,House Brand,33300.0,52300.0
+P0044,Chicken Wings,Snack,House Brand,16600.0,23300.0
+P0045,French Fries (Size M),Snack,House Brand,56200.0,114000.0
+P0046,Milk Coffee - Extra Cheese,Coffee,House Brand,44200.0,87700.0
+P0047,Steak (Size L),Main Course,House Brand,17900.0,28200.0
+P0048,Double Burger - Spicy,Burger,House Brand,46300.0,67100.0
+P0049,Tiramisu,Dessert,House Brand,10600.0,18900.0
+P0050,Sprite,Drinks,House Brand,58000.0,84900.0
+P0051,Iced Tea,Drinks,House Brand,38900.0,75500.0
+P0052,Latte - Extra Cheese,Coffee,House Brand,14200.0,30000.0
+P0053,Latte - Spicy,Coffee,House Brand,38900.0,73700.0
+P0054,Onion Rings - Spicy,Snack,House Brand,37400.0,61800.0
+P0055,Cappuccino (Size L),Coffee,House Brand,42800.0,70700.0
+P0056,Cappuccino - Extra Cheese,Coffee,House Brand,14800.0,28400.0
+P0057,Grilled Chicken (Size M),Main Course,House Brand,56300.0,121000.0
+P0058,Beef Burger - Extra Cheese,Burger,House Brand,40300.0,74600.0
+P0059,Coke (Size M),Drinks,House Brand,53800.0,113200.0
+P0060,Cheesecake - Spicy,Dessert,House Brand,59200.0,121100.0
+P0061,Pepsi (Size M),Drinks,House Brand,22700.0,35600.0
+P0062,Ice Cream (Size L),Dessert,House Brand,43700.0,91000.0
+P0063,Noodle Soup - Extra Cheese,Main Course,House Brand,21100.0,44900.0
+P0064,Double Burger,Burger,House Brand,41000.0,84600.0
+P0065,Cheese Burger,Burger,House Brand,25300.0,38100.0
+P0066,Nachos - Spicy,Snack,House Brand,8500.0,12400.0
+P0067,Pepsi - Spicy,Drinks,House Brand,9900.0,16800.0
+P0068,Pepsi - Extra Cheese,Drinks,House Brand,14600.0,24000.0
+P0069,Cheese Burger (Size M),Burger,House Brand,18900.0,30200.0
+P0070,Seafood Pizza (Size M),Pizza,House Brand,48600.0,102400.0
+P0071,Onion Rings,Snack,House Brand,17300.0,37000.0
+P0072,Onion Rings (Size L),Snack,House Brand,21900.0,44500.0
+P0073,Espresso (Size L),Coffee,House Brand,50500.0,89300.0
+P0074,Cheesecake (Size L),Dessert,House Brand,19600.0,37800.0
+P0075,Chicken Wings (Size M),Snack,House Brand,22500.0,32700.0
+P0076,Black Coffee (Size M),Coffee,House Brand,41400.0,71200.0
+P0077,Iced Tea - Spicy,Drinks,House Brand,58100.0,93700.0
+P0078,Seafood Pizza - Spicy,Pizza,House Brand,30600.0,60700.0
+P0079,Tiramisu - Extra Cheese,Dessert,House Brand,39500.0,71500.0
+P0080,French Fries - Spicy,Snack,House Brand,17900.0,25700.0
+P0081,Nachos,Snack,House Brand,35000.0,71600.0
+P0082,Fresh Orange Juice (Size M),Drinks,House Brand,30400.0,65600.0
+P0083,Ice Cream - Spicy,Dessert,House Brand,24300.0,50500.0
+P0084,French Fries (Size L),Snack,House Brand,40000.0,65600.0
+P0085,Cheese Burger (Size L),Burger,House Brand,59200.0,111800.0
+P0086,Fresh Orange Juice - Extra Cheese,Drinks,House Brand,33700.0,53800.0
+P0087,Grilled Chicken,Main Course,House Brand,37000.0,79000.0
+P0088,Hawaiian Pizza - Extra Cheese,Pizza,House Brand,14900.0,26400.0
+P0089,Black Coffee - Spicy,Coffee,House Brand,33200.0,52800.0
+P0090,Fried Rice,Main Course,House Brand,45100.0,71600.0
+P0091,Ice Cream (Size M),Dessert,House Brand,54400.0,79700.0
+P0092,Coffee,Drinks,House Brand,29600.0,49300.0
+P0093,Grilled Chicken - Extra Cheese,Main Course,House Brand,11200.0,23100.0
+P0094,French Fries - Extra Cheese,Snack,House Brand,8300.0,14000.0
+P0095,Espresso - Extra Cheese,Coffee,House Brand,19400.0,33900.0
+P0096,Chicken Burger - Extra Cheese,Burger,House Brand,25500.0,49600.0
+P0097,Chicken Wings (Size L),Snack,House Brand,51700.0,110400.0
+P0098,Cheese Pizza - Extra Cheese,Pizza,House Brand,15100.0,26700.0
+P0099,Double Burger (Size M),Burger,House Brand,27700.0,43500.0
+P0100,Tiramisu (Size M),Dessert,House Brand,47600.0,81100.0
+P0101,Onion Rings (Size M),Snack,House Brand,51400.0,91300.0
+P0102,Chicken Burger - Spicy,Burger,House Brand,15900.0,23900.0
+P0103,Cappuccino (Size M),Coffee,House Brand,16700.0,31500.0
+P0104,Hawaiian Pizza (Size L),Pizza,House Brand,58200.0,86500.0
+P0105,Chicken Burger (Size M),Burger,House Brand,37900.0,80600.0
+P0106,Latte,Coffee,House Brand,44300.0,72700.0
+P0107,Brownie - Extra Cheese,Dessert,House Brand,44800.0,78300.0
+P0108,Pasta - Extra Cheese,Main Course,House Brand,30600.0,60700.0
+P0109,Cheese Pizza (Size M),Pizza,House Brand,53800.0,85800.0
+P0110,Coffee (Size M),Drinks,House Brand,49500.0,82800.0
+P0111,Cheese Pizza (Size L),Pizza,House Brand,45400.0,81300.0
+P0112,Chicken Burger,Burger,House Brand,23300.0,40200.0
+P0113,Latte (Size M),Coffee,House Brand,42500.0,72000.0
+P0114,Cookie - Extra Cheese,Dessert,House Brand,59800.0,110100.0
+P0115,Iced Tea (Size L),Drinks,House Brand,19300.0,34500.0
+P0116,Milk Coffee,Coffee,House Brand,51300.0,84000.0
+P0117,Milk Coffee (Size L),Coffee,House Brand,41200.0,82500.0
+P0118,Fried Rice (Size M),Main Course,House Brand,17600.0,25400.0
+P0119,Pasta,Main Course,House Brand,50800.0,87400.0
+P0120,Espresso - Spicy,Coffee,House Brand,27800.0,59100.0
+P0121,Coffee (Size L),Drinks,House Brand,21800.0,31900.0
+P0122,Onion Rings - Extra Cheese,Snack,House Brand,43800.0,77800.0
+P0123,Tiramisu - Spicy,Dessert,House Brand,21000.0,30900.0
+P0124,Iced Tea - Extra Cheese,Drinks,House Brand,35000.0,61400.0
+P0125,Black Coffee (Size L),Coffee,House Brand,59800.0,104600.0
+P0126,Steak (Size M),Main Course,House Brand,42500.0,73100.0
+P0127,Cheese Burger - Extra Cheese,Burger,House Brand,12600.0,20200.0
+P0128,Double Burger (Size L),Burger,House Brand,21900.0,33000.0
+P0129,Black Coffee - Extra Cheese,Coffee,House Brand,51400.0,112300.0
+P0130,Noodle Soup (Size L),Main Course,House Brand,52900.0,85800.0
+P0131,Steak - Spicy,Main Course,House Brand,9900.0,14400.0
+P0132,Cookie (Size M),Dessert,House Brand,30400.0,48500.0
+P0133,Coke,Drinks,House Brand,55000.0,105400.0
+P0134,Milk Coffee (Size M),Coffee,House Brand,49800.0,88400.0
+P0135,Chicken Wings - Spicy,Snack,House Brand,27000.0,54900.0
+P0136,Brownie,Dessert,House Brand,43100.0,76600.0
+P0137,Fried Rice (Size L),Main Course,House Brand,52500.0,77700.0
+P0138,Double Burger - Extra Cheese,Burger,House Brand,22300.0,48500.0
+P0139,Coke - Spicy,Drinks,House Brand,18700.0,38600.0
+P0140,Pepsi,Drinks,House Brand,14600.0,27700.0
+P0141,Chicken Wings - Extra Cheese,Snack,House Brand,45900.0,75700.0
+P0142,Cookie,Dessert,House Brand,38100.0,59800.0
+P0143,Cheesecake (Size M),Dessert,House Brand,26300.0,40600.0

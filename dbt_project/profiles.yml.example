@@ -1,0 +1,12 @@
+fnb_bi_platform:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      user: postgres
+      password: postgres
+      port: 5432
+      dbname: fnb_bi
+      schema: warehouse
+      threads: 4

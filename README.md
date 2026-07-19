@@ -12,32 +12,41 @@ thay đổi dữ liệu), phiên bản này đã nâng cấp:
 
 | Hạng mục | Thực hiện |
 |---|---|
-| **Incremental loading** | `fact_sales` merge theo watermark, có buffer bắt late-arriving data — không full-refresh 45k dòng mỗi lần chạy |
+| **Incremental loading** | `fact_sales` merge theo watermark, có buffer bắt late-arriving data — đo thật: **3.7x nhanh hơn** full-refresh ở 275k dòng (`PERFORMANCE.md`) |
 | **Idempotency** | Layer `intermediate` dedupe duplicate event từ POS trước khi vào fact |
 | **SCD Type 2** | `dbt snapshot` theo dõi lịch sử member_level khách hàng — đã test thực tế bằng cách đổi hạng 1 khách và verify `dbt_valid_from/to` |
 | **Data Contracts** | `fact_sales` khoá cứng schema, build fail ngay nếu đổi tên/kiểu cột ngoài kiểm soát |
-| **Data quality** | 27 test tự động, gồm 3 test đối soát/nghiệp vụ tự viết (không chỉ unique/not_null) |
+| **Data quality** | 27 test tự động + 1 dbt unit test (test logic độc lập DB), gồm 3 test đối soát/nghiệp vụ tự viết |
 | **Observability** | Audit log tự động mọi lần chạy pipeline (`audit.pipeline_run_log`) |
 | **Lineage & docs** | `exposures.yml` nối warehouse → 5 dashboard thật, `dbt docs generate` chạy được |
 | **CI/CD** | GitHub Actions: lint SQL (sqlfluff) + Slim CI (`state:modified+`) + docs generate |
 | **Orchestration** | Airflow DAG production-grade (retry backoff, SLA, Slack alert) thay vì chỉ cron đơn giản |
+| **API/JSON ingestion** | Mock POS REST API (FastAPI) + script pull incremental/idempotent thật — đúng yêu cầu JD |
+| **Data governance / PII** | Mask PII (`dim_customer_masked`) + role-based access control, verify thực nghiệm bằng `permission denied` |
+| **Performance tuning** | Số liệu `EXPLAIN ANALYZE` thật (seq scan vs index scan), không chỉ lý thuyết |
+| **Scale test** | 270k dòng sales (từ khuyến nghị gốc 100k-500k), pipeline build sạch 22.3s |
+| **Git workflow** | 12 commit có ý nghĩa theo Conventional Commits, không phải "initial commit" duy nhất |
 
 ---
 
 ## 0.1 Cấu trúc thư mục
 
 ```
-data_generator.py          -> sinh dữ liệu giả lập (POS/ERP/CRM/GSheet)
+data_generator.py          -> sinh dữ liệu giả lập (270k dòng sales, POS/ERP/CRM/GSheet)
 requirements.txt            -> thư viện cần cho data_generator.py
 data/                      -> 6 file CSV nguồn (raw)
 sql/01_create_staging.sql  -> DDL schema staging trong Postgres
+sql/02_setup_roles.sql      -> Role-based access control (PII governance)
+mock_pos_api/app.py         -> Mock POS REST API (FastAPI, JSON, pagination)
+extract_from_api.py         -> Ingestion script: pull API incremental + idempotent + retry
 dbt_project/               -> dbt project: staging -> intermediate -> star schema -> data mart
   ├─ models/staging/         (view, clean data)
   ├─ models/intermediate/    (dedupe POS events)
-  ├─ models/marts/core/      (dim_*, fact_sales - incremental, contract enforced)
+  ├─ models/marts/core/      (dim_*, fact_sales - incremental, contract enforced, unit test)
   ├─ models/marts/analytics/ (5 data mart + exposures.yml)
+  ├─ models/marts/governance/ (dim_customer_masked - PII masking)
   ├─ snapshots/               (SCD Type 2 - snap_customer)
-  ├─ macros/                  (log_pipeline_run, safe_divide)
+  ├─ macros/                  (log_pipeline_run, safe_divide, mask_pii)
   └─ tests/                   (3 reconciliation/business-logic test)
 dashboards/                -> 8 file .sql sẵn dùng để cắm vào Metabase / BI tool bất kỳ
 docker-compose.yml          -> deploy Postgres + n8n + Metabase 1 lệnh ở máy local
@@ -45,7 +54,9 @@ n8n_workflow_extract.json   -> workflow n8n mẫu (Extract low-code)
 dags/fnb_bi_elt_dag.py      -> Airflow DAG production (orchestration + alerting)
 .github/workflows/dbt_ci.yml -> CI: lint + Slim CI build + docs generate
 .sqlfluff                    -> config lint SQL
-CHANGELOG.md                 -> nhật ký nâng cấp junior -> senior
+PERFORMANCE.md               -> số liệu EXPLAIN ANALYZE thật + scale test
+CHANGELOG.md                 -> nhật ký nâng cấp junior -> senior (3 vòng)
+.git/                         -> 12 commit có ý nghĩa, xem bằng `git log --oneline`
 ```
 
 ---

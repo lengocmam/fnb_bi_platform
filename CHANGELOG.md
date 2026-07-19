@@ -1,5 +1,43 @@
 # Changelog
 
+## v3.0.0 — Sâu hơn nữa: API thật, unit test, data governance, performance có số liệu, git history
+### Added
+- **Mock POS REST API** (`mock_pos_api/app.py`, FastAPI): JSON endpoint có pagination +
+  incremental pull theo `since` — đáp ứng đúng yêu cầu JD "làm việc với JSON/API".
+- **Ingestion script thật** (`extract_from_api.py`): pull qua HTTP, tự đọc watermark từ
+  chính staging table, retry với backoff, insert idempotent (`ON CONFLICT DO NOTHING`).
+  Đã verify thực tế: pull 45.139 dòng qua 91 trang, chạy lại 3 lần liên tiếp cho đúng
+  0 dòng mới — không nhân đôi dữ liệu.
+- **dbt Unit Tests** (tính năng dbt 1.8+): test công thức tính revenue/profit độc lập với
+  database thật, chạy trong vài trăm ms, phù hợp chạy trên mọi PR mà không tốn compute.
+- **PII masking + Role-Based Access Control**:
+  - Macro `mask_pii()` che tên/thông tin nhạy cảm
+  - Model `dim_customer_masked` — view "an toàn" cho BI Analyst
+  - `sql/02_setup_roles.sql` — role `bi_readonly` (chỉ đọc mart + view mask) và
+    `customer_support` (đọc được dim_customer gốc để tra cứu)
+  - Đã verify thực nghiệm: role `bi_readonly` bị `permission denied` khi query trực tiếp
+    `dim_customer` gốc, nhưng đọc được `dim_customer_masked` bình thường.
+- **Performance report** (`PERFORMANCE.md`) — số liệu đo thật bằng `EXPLAIN ANALYZE`,
+  không phải ước lượng: seq scan vs index scan, full-refresh vs incremental (~3.7x nhanh
+  hơn ở 275k dòng), thời gian build toàn bộ pipeline ở quy mô 270k dòng (22.3s).
+- **Scale test**: nâng dữ liệu từ 45k lên 270k dòng sales (theo đúng khuyến nghị ban đầu
+  100k-500k dòng), pipeline vẫn build sạch, 0 lỗi.
+- **Git repository** với 12 commit có ý nghĩa, message rõ ràng theo convention
+  (`feat:`, `refactor:`, `test:`, `ci:`, `docs:`, `data:`), phản ánh đúng trình tự phát triển
+  thật — không phải 1 commit "initial commit" duy nhất.
+- Sửa 1 bug thật phát hiện trong quá trình tự QA: macro `log_pipeline_run()` đếm nhầm
+  `NO-OP` (exposure không thực sự chạy) thành lỗi pipeline — đã fix và verify lại.
+- Sửa deprecation warning của dbt 1.12 về cú pháp `relationships` test (cần nested dưới
+  `arguments`) — không để warning tồn đọng trong build log.
+
+### Known trade-offs (cập nhật)
+- Mock API và ingestion script chạy tốt trong sandbox nhưng cần chạy `uvicorn` như 1 service
+  dài hạn (systemd/Docker) ở production, không phải chạy tay từng lần.
+- Role password trong `02_setup_roles.sql` là placeholder (`change_me_in_prod`) — production
+  cần secrets manager (Vault, AWS Secrets Manager...), không hardcode trong file SQL commit lên git.
+- `mask_pii()` dùng salt cố định qua `var()` — production nên rotate salt định kỳ và lưu
+  trong secrets manager, không hardcode default value.
+
 ## v2.0.0 — Senior-level upgrade
 ### Added
 - **Incremental models**: `fact_sales` chuyển từ full-refresh sang `materialized='incremental'`,

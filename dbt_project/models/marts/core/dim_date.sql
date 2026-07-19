@@ -1,5 +1,5 @@
 with date_spine as (
-    select generate_series('2024-01-01'::date, '2025-12-31'::date, interval '1 day')::date as date_day
+    select generate_series('2024-01-01'::date, '2026-12-31'::date, interval '1 day')::date as date_day
 )
 select
     to_char(date_day, 'YYYYMMDD')::int as date_key,

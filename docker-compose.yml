@@ -1,0 +1,52 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: fnb_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: fnb_bi
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d   # tự động chạy 01_create_staging.sql khi container khởi tạo lần đầu
+      - ./data:/data                          # để \copy CSV vào từ trong container
+
+  n8n:
+    image: n8nio/n8n
+    container_name: fnb_n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+    depends_on:
+      - postgres
+    volumes:
+      - n8n_data:/home/node/.n8n
+
+  metabase:
+    image: metabase/metabase
+    container_name: fnb_metabase
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+
+volumes:
+  pg_data:
+  n8n_data:
+
+# Cách dùng:
+#   docker compose up -d
+#   psql -h localhost -U postgres -d fnb_bi -f sql/01_create_staging.sql   (nếu không tự chạy qua initdb)
+#   psql -h localhost -U postgres -d fnb_bi -c "\copy staging.stg_sales FROM 'data/sales.csv' WITH (FORMAT csv, HEADER true)"
+#   cd dbt_project && dbt build
+#   Mở n8n:      http://localhost:5678
+#   Mở Metabase: http://localhost:3000  -> Add database -> Postgres -> host: postgres, db: fnb_bi

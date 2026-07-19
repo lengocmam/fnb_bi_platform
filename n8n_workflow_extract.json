@@ -1,0 +1,120 @@
+{
+  "name": "F&B ELT - Extract to Staging",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            { "field": "hours", "hoursInterval": 1 }
+          ]
+        }
+      },
+      "name": "Schedule Trigger (hourly)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300],
+      "id": "trigger-1"
+    },
+    {
+      "parameters": {
+        "fileSelector": "/data/sales.csv",
+        "options": {}
+      },
+      "name": "Read POS Sales CSV",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,
+      "position": [480, 180],
+      "id": "read-sales"
+    },
+    {
+      "parameters": {
+        "operation": "fromFile",
+        "options": {}
+      },
+      "name": "Parse CSV",
+      "type": "n8n-nodes-base.spreadsheetFile",
+      "typeVersion": 2,
+      "position": [700, 180],
+      "id": "parse-csv"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "GOOGLE_SHEET_ID_HERE",
+          "mode": "id"
+        },
+        "sheetName": "Store"
+      },
+      "name": "Read GSheet - Store Master",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [480, 420],
+      "id": "read-gsheet"
+    },
+    {
+      "parameters": {
+        "operation": "insert",
+        "schema": { "value": "staging" },
+        "table": { "value": "stg_sales" },
+        "columns": "invoice_id,store_id,customer_id,product_id,product_name_raw,quantity,unit_price,discount_pct,sale_datetime"
+      },
+      "name": "Insert into Postgres Staging (stg_sales)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [940, 180],
+      "id": "insert-sales",
+      "credentials": {
+        "postgres": { "id": "1", "name": "FNB Postgres" }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "insert",
+        "schema": { "value": "staging" },
+        "table": { "value": "stg_store" }
+      },
+      "name": "Insert into Postgres Staging (stg_store)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [940, 420],
+      "id": "insert-store",
+      "credentials": {
+        "postgres": { "id": "1", "name": "FNB Postgres" }
+      }
+    },
+    {
+      "parameters": {
+        "command": "cd /dbt_project && dbt build"
+      },
+      "name": "Run dbt build (Transform + Warehouse + Mart)",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [1180, 300],
+      "id": "run-dbt"
+    }
+  ],
+  "connections": {
+    "Schedule Trigger (hourly)": {
+      "main": [[
+        { "node": "Read POS Sales CSV", "type": "main", "index": 0 },
+        { "node": "Read GSheet - Store Master", "type": "main", "index": 0 }
+      ]]
+    },
+    "Read POS Sales CSV": {
+      "main": [[{ "node": "Parse CSV", "type": "main", "index": 0 }]]
+    },
+    "Parse CSV": {
+      "main": [[{ "node": "Insert into Postgres Staging (stg_sales)", "type": "main", "index": 0 }]]
+    },
+    "Read GSheet - Store Master": {
+      "main": [[{ "node": "Insert into Postgres Staging (stg_store)", "type": "main", "index": 0 }]]
+    },
+    "Insert into Postgres Staging (stg_sales)": {
+      "main": [[{ "node": "Run dbt build (Transform + Warehouse + Mart)", "type": "main", "index": 0 }]]
+    },
+    "Insert into Postgres Staging (stg_store)": {
+      "main": [[{ "node": "Run dbt build (Transform + Warehouse + Mart)", "type": "main", "index": 0 }]]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: staging
+    schema: staging
+    tables:
+      - name: stg_store
+      - name: stg_product
+      - name: stg_customer
+      - name: stg_employee
+      - name: stg_sales
+        description: "Bảng POS thô. loaded_at_field dùng cột sale_datetime tạm thời cho demo - production nên có cột riêng `_ingested_at` do pipeline extract gắn vào lúc ghi staging."
+        loaded_at_field: "sale_datetime"
+        freshness:
+          warn_after: {count: 24, period: hour}
+          error_after: {count: 48, period: hour}
+      - name: stg_inventory

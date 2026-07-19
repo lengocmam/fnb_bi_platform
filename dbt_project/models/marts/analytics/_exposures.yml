@@ -1,0 +1,54 @@
+version: 2
+
+exposures:
+  - name: executive_dashboard
+    type: dashboard
+    maturity: high
+    url: "http://localhost:3000/dashboard/1-executive-dashboard"
+    description: "KPI tổng quan: Revenue, Profit, Orders, AOV, Growth % MoM"
+    depends_on:
+      - ref('mart_sales_summary')
+    owner:
+      name: Data Team
+      email: data-team@company.com
+
+  - name: store_performance_dashboard
+    type: dashboard
+    maturity: high
+    url: "http://localhost:3000/dashboard/2-store-performance"
+    depends_on:
+      - ref('mart_sales_summary')
+    owner:
+      name: Data Team
+      email: data-team@company.com
+
+  - name: product_analytics_dashboard
+    type: dashboard
+    maturity: medium
+    url: "http://localhost:3000/dashboard/3-product-analytics"
+    depends_on:
+      - ref('mart_product_summary')
+    owner:
+      name: Data Team
+      email: data-team@company.com
+
+  - name: customer_dashboard
+    type: dashboard
+    maturity: medium
+    url: "http://localhost:3000/dashboard/4-customer-dashboard"
+    description: "RFM segmentation: VIP / Regular / Potential / Lost"
+    depends_on:
+      - ref('mart_customer_summary')
+    owner:
+      name: Data Team
+      email: data-team@company.com
+
+  - name: inventory_dashboard
+    type: dashboard
+    maturity: medium
+    url: "http://localhost:3000/dashboard/5-inventory-dashboard"
+    depends_on:
+      - ref('mart_inventory_summary')
+    owner:
+      name: Data Team
+      email: data-team@company.com

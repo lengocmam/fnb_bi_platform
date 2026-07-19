@@ -49,6 +49,7 @@ dbt_project/               -> dbt project: staging -> intermediate -> star schem
   ├─ macros/                  (log_pipeline_run, safe_divide, mask_pii)
   └─ tests/                   (3 reconciliation/business-logic test)
 dashboards/                -> 8 file .sql sẵn dùng để cắm vào Metabase / BI tool bất kỳ
+dashboards/screenshots/     -> ảnh chụp 5 dashboard, render từ số liệu thật trong warehouse
 docker-compose.yml          -> deploy Postgres + n8n + Metabase 1 lệnh ở máy local
 n8n_workflow_extract.json   -> workflow n8n mẫu (Extract low-code)
 dags/fnb_bi_elt_dag.py      -> Airflow DAG production (orchestration + alerting)
@@ -122,6 +123,28 @@ staging) chạy theo lịch (cron) hoặc trigger.
 | `mart_customer_summary` | Customer Dashboard (đã tính sẵn **RFM Score** + segment VIP/Regular/Potential/Lost) |
 | `mart_inventory_summary` | Inventory Dashboard (đã tính sẵn days_of_inventory, stock_status) |
 | `mart_employee_performance` | Top nhân viên theo doanh thu |
+
+## 3.1 Dashboard thực tế (render từ đúng số liệu trong warehouse)
+
+> Ảnh dưới đây là mockup dựng bằng HTML/Chart.js, style theo Metabase, nhưng **toàn bộ số liệu
+> hiển thị là số liệu thật** query trực tiếp từ `warehouse_mart.*` sau khi `dbt build` — không
+> phải số ngẫu nhiên/placeholder. Khi cắm vào Metabase thật (`docker compose up -d` → import
+> `dashboards/*.sql`), giao diện sẽ tương đương, chỉ khác theme của Metabase phiên bản đang dùng.
+
+**Dashboard 1 — Executive:** doanh thu 28.06 tỷ ₫, lợi nhuận 12.44 tỷ ₫ toàn kỳ 2024-2025, xu hướng theo tháng, phân khúc khách theo RFM.
+![Executive Dashboard](dashboards/screenshots/01_executive_dashboard.png)
+
+**Dashboard 2 — Store Performance:** xếp hạng 20 cửa hàng, phát hiện tự động cửa hàng giảm doanh thu MoM.
+![Store Performance Dashboard](dashboards/screenshots/02_store_performance.png)
+
+**Dashboard 3 — Product Analytics:** top sản phẩm bán chạy + đề xuất loại bỏ khỏi menu (dựa trên percentile doanh thu + ngày không bán).
+![Product Analytics Dashboard](dashboards/screenshots/03_product_analytics.png)
+
+**Dashboard 4 — Customer (RFM):** phân khúc VIP/Regular/Lost tự động, CLV theo hạng thành viên, danh sách khách VIP để chăm sóc.
+![Customer Dashboard](dashboards/screenshots/04_customer_dashboard.png)
+
+**Dashboard 5 — Inventory:** tình trạng tồn kho theo store x SKU, cảnh báo sắp hết hàng theo `days_of_inventory`.
+![Inventory Dashboard](dashboards/screenshots/05_inventory_dashboard.png)
 
 ## 4. Data cleaning đã xử lý trong dbt (bước Transform)
 
